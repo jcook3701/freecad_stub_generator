@@ -1,0 +1,13 @@
+*.tmp
+.#*
+
+.vscode/
+venv/
+tests/
+
+
+out/
+
+.mypy_cache/
+__pycache__/
+
