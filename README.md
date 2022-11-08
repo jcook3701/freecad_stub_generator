@@ -24,7 +24,7 @@ $ source .env
 ```
 
 # Project Utilization:
-1. Source the project environment variable file that contains needed $PATH files for this project.  
+1. Source the project environment variable file that contains needed ```$PATH``` files for this project.  
 ```shell
 $ source .env
 ```
