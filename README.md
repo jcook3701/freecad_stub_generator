@@ -28,7 +28,8 @@ $ source .env
 ```shell
 $ source .env
 ```
-2. Source the Python3 environment that was generated in the above, "Getting Started," section.  
+2. Source the Python3 environment that was generated in the above, [Project Initialization](#project-initialization:) section.  
+
 ```shell
 $ source venv/bin/activate
 ```
@@ -53,6 +54,5 @@ This stubs generator was inspired by the following projects:
 * [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs)  
 
 # Known issues
-* Do not generate stubs for some sub-modules:
+* Does not generate stubs for the following sub-modules:
     * FreeCAD.flatmesh
-* Generated types are mainly not accurate
