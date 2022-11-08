@@ -1,8 +1,11 @@
-# freecad-stub-generator project
-This project use [mypy.stubgen](https://github.com/python/mypy/blob/master/mypy/stubgen.py) to generate stubs for FreeCAD modules  
+# freecad-stub-generator
 
-# Getting Started: 
-1. Clone project repository from Github: ```$ git clone https://github.com/jcook3701/freecad-stubs.git```  
+__Description:__ This project is intended to generate FreeCAD and PySide2 stubs for Python3.  
+
+This project uses [mypy.stubgen](https://github.com/python/mypy/blob/master/mypy/stubgen.py) to generate stubs for FreeCAD modules and sub-modules.  
+
+# Project Initialization: 
+1. Clone project repository from GitHub: ```$ git clone git@github.com:jcook3701/freecad_stub_generator.git```  
 2. Create a virtual Python3 environment with the below command.  
 ```shell
 $ python3 -m venv --system-site-packages venv
@@ -20,7 +23,7 @@ $ python3 -m pip install requirements.txt
 $ source .env
 ```
 
-# Using Project
+# Project Utilization:
 1. Source the project environment variable file that contains needed $PATH files for this project.  
 ```shell
 $ source .env
@@ -29,12 +32,12 @@ $ source .env
 ```shell
 $ source venv/bin/activate
 ```
-3.
+3. Finally run the project using the sourced environment.  
 ```shell
 $ python3 freecad_stub_generator/freecad_stub_generator.py
 ```
 
-# Generating Documentation
+# Generating Documentation:
 1. Run the doxygen command and the documentation will be generated in the docs file.  
 ```shell
 $ doxygen
@@ -45,13 +48,11 @@ $ ./freecad-stub-generator/docs/html/index.html
 ```
 
 # Context
-This stubs generator was developed as part of a FreeCAD community effort to make development 
-around FreeCAD easier. See :
-* [Type-checked Python](https://forum.freecadweb.org/viewtopic.php?t=49917)
-* [Please demonstrate using a remote text editor to substitute the Python editor in FreeCAD](https://forum.freecadweb.org/viewtopic.php?f=8&t=40673)
-
+This stubs generator was inspired by the following projects:
+	* [freecad-stubs](https://github.com/CyrilWaechter/freecad-stubs)
+	* [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs)
 
 # Known issues
-* Do not generate stubs for some submodules:
+* Do not generate stubs for some sub-modules:
     * FreeCAD.flatmesh
 * Generated types are mainly not accurate
