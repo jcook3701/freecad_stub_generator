@@ -48,9 +48,9 @@ $ ./freecad-stub-generator/docs/html/index.html
 ```
 
 # Context
-This stubs generator was inspired by the following projects:
-	* [freecad-stubs](https://github.com/CyrilWaechter/freecad-stubs)
-	* [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs)
+This stubs generator was inspired by the following projects:  
+	* [freecad-stubs](https://github.com/CyrilWaechter/freecad-stubs)  
+	* [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs)  
 
 # Known issues
 * Do not generate stubs for some sub-modules:
