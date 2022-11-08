@@ -4,7 +4,7 @@ __Description:__ This project is intended to generate FreeCAD and PySide2 stubs 
 
 This project uses [mypy.stubgen](https://github.com/python/mypy/blob/master/mypy/stubgen.py) to generate stubs for FreeCAD modules and sub-modules.  
 
-# Project Initialization: 
+# Project Initialization:
 1. Clone project repository from GitHub: ```$ git clone git@github.com:jcook3701/freecad_stub_generator.git```  
 2. Create a virtual Python3 environment with the below command.  
 ```shell
@@ -28,7 +28,7 @@ $ source .env
 ```shell
 $ source .env
 ```
-2. Source the Python3 environment that was generated in the above, [Project Initialization](#project-initialization:) section.  
+2. Source the Python3 environment that was generated in the above, [Project Initialization](#project-initialization), section.  
 
 ```shell
 $ source venv/bin/activate
