@@ -3,3 +3,6 @@ tmp.py
 test.py
 
 out/
+
+bcolors/
+pypkg_module_collector/

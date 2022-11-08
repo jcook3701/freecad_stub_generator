@@ -33,7 +33,7 @@ $ source .env
 ```shell
 $ source venv/bin/activate
 ```
-3. Finally run the project using the sourced environment.  
+3. Finally, run the project using the sourced environment.  
 ```shell
 $ python3 freecad_stub_generator/freecad_stub_generator.py
 ```

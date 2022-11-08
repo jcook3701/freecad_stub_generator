@@ -21,9 +21,6 @@ import Part
 import PySide2
 from PySide2.QtWidgets import QApplication
 
-from bcolors import Bcolors
-
-
 freecadSearchItems: List[Pattern] = [re.compile(r"^.*freecad.*$(?i)"), re.compile(r"^.*part.*$(?i)")]
 pysideSearchItems: List[Pattern] = [re.compile(r"^.*pyside.*$(?i)")]
 
@@ -94,7 +91,7 @@ def pyside_module_search() -> List[str]:
 # 
 def list_imported_modules():
     for moduleName, path in sys.modules.items():
-        print(Bcolors.okblue(moduleName), path)
+        print(moduleName, path)
 
 def main() -> None:
     # app = QApplication(sys.argv)
@@ -106,7 +103,6 @@ def main() -> None:
 
     pysideModules = pyside_module_search()
     print(pysideModules)
-    # list_modules()
 
     # sys.exit(app.exec_())
 

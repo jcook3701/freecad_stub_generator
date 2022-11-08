@@ -19,10 +19,7 @@ import FreeCADGui
 import Part
 from PySide2.QtWidgets import QApplication
 
-# from freecad_stub_generator import bcolors
-# import bcolors
 import get_modules
-
 
 ## freeCAD_stubgen
 #
