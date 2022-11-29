@@ -12,6 +12,7 @@ Author : Jared Cook
 import sys
 import os
 from typing import List
+from PySide2 import QtCore
 from mypy import stubgen
 from mypy.stubgen import Options
 import FreeCAD
@@ -52,31 +53,32 @@ class freeCAD_stubgen:
         else:
             path = stubs_path
 
-        self.STUBSPATH = path
-        self.generate_stubs_dir(self.STUBSPATH)
+        self._stubsPath = path
+        self.generate_stubs_dir(self._stubsPath)
 
-        self.FREECAD_MODULES = []
-        self.FREECAD_PATH = self.STUBSPATH # + "FreeCAD"
+        self._freecadModules = []
+        self._freecadPath = self._stubsPath # + "FreeCAD"
         if(freeCAD_modules_enable):
-            self.FREECAD_MODULES = get_modules.freecad_module_search()
-            self.generate_stubs_dir(self.FREECAD_PATH)
-            print(self.FREECAD_MODULES)
+            self._freecadModules = get_modules.freecad_module_search()
+            self.generate_stubs_dir(self._freecadPath)
+            print(self._freecadModules)
             freecad_stub_options = self.stub_options(
-                stub_output_path=self.FREECAD_PATH,
-                modules_list=self.FREECAD_MODULES
+                output_path=self._freecadPath,
+                # search_path=[get_modules.freecadPath],
+                modules_list=self._freecadModules
             )
             stubgen.generate_stubs(freecad_stub_options)
 
 
-        self.PYSIDE2_MODULES = []
-        self.PYSIDE2_PATH = self.STUBSPATH # + "PySide2"
+        self._pyside2Modules = []
+        self.pyside2Path = self._stubsPath # + "PySide2"
         if(pySide_modules_enable):
-            self.PYSIDE2_MODULES = get_modules.pyside_module_search()
-            self.generate_stubs_dir(self.PYSIDE2_PATH)
-            print(self.PYSIDE2_MODULES)
+            self._pyside2Modules = get_modules.pyside_module_search()
+            self.generate_stubs_dir(self.pyside2Path)
+            print(self._pyside2Modules)
             pyside2_stub_options = self.stub_options(
-                stub_output_path=self.PYSIDE2_PATH,
-                modules_list=self.PYSIDE2_MODULES
+                output_path=self.pyside2Path,
+                modules_list=self._pyside2Modules
             )
 
             stubgen.generate_stubs(pyside2_stub_options)
@@ -94,22 +96,27 @@ class freeCAD_stubgen:
 
     ## Default options for stub generation.
     # @param self - The object pointer.
-    # @param stub_output_path: str -
+    # @param output_path: str -
     # @param modules_list: List[str] -
     # @return Options -
-    def stub_options(self, stub_output_path: str, modules_list: List[str]) -> Options:
+    def stub_options(
+            self,
+            output_path: str,
+            search_path: List[str] = [""],
+            modules_list: List[str] = [""]
+    ) -> Options:
         return Options(
             pyversion=sys.version_info[:2],
             no_import=False,
             doc_dir="",
-            search_path=[""],
+            search_path=search_path,
             interpreter="",
             ignore_errors=True,
             parse_only=False,
             include_private=True,
-            output_dir=stub_output_path,
+            output_dir=output_path,
             modules=list(modules_list),
-            packages=[],
+            packages=["FreeCAD"],
             files=[],
             verbose=False,
             quiet=True,
@@ -125,8 +132,10 @@ def main() -> None:
     freeCAD_stubgen(
         stubs_path=os.path.expanduser('~') + "/.python3_stubs/",
         freeCAD_modules_enable=True,
-        pySide_modules_enable=True)
+        pySide_modules_enable=False)
+
     
+
     sys.exit(app.exec_())
 
 if __name__ == "__main__":

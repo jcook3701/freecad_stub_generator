@@ -18,12 +18,21 @@ from types import ModuleType
 import FreeCAD
 import FreeCADGui
 import Part
+import libFreeCADBase
+import Mesh
+import Sketcher
+import Draft
 import PySide2
 from PySide2.QtWidgets import QApplication
 
-freecadSearchItems: List[Pattern] = [re.compile(r"^.*freecad.*$(?i)"), re.compile(r"^.*part.*$(?i)")]
+freecadSearchItems: List[Pattern] = [re.compile(r"^.*freecad.*$(?i)"),
+                                     re.compile(r"^.*part.*$(?i)"),
+                                     re.compile(r"^.*mesh.*$(?i)"),
+                                     re.compile(r"^.*sketcher.*$(?i)"),
+                                     re.compile(r"^.*draft.*$(?i)")]
 pysideSearchItems: List[Pattern] = [re.compile(r"^.*pyside.*$(?i)")]
 
+freecadPath: str = "/usr/lib/freecad-python3/lib/"
 
 ## Regex Search a list of Module Patterns for every imported Module.
 # @param queries: List[Pattern] - List of regex pattern of package name that will be searched.
@@ -85,7 +94,7 @@ def freecad_module_search() -> List[str]:
 def pyside_module_search() -> List[str]:
     modules = search_package_modules(pysideSearchItems)
     sub_modules = search_package_submodules(PySide2)
-    return modules + sub_modules
+    return modules + sub_modules 
 
 ## Debugging function used to list all modules currently imported into the python project.
 # 
@@ -93,16 +102,28 @@ def list_imported_modules():
     for moduleName, path in sys.modules.items():
         print(moduleName, path)
 
+def test_freecad():
+    # pkgpath = os.path.dirname(FreeCAD.__file__)
+    # loaded_freecad_modules = [name for _, name, _ in pkgutil.iter_modules([pkgpath])]
+    # print(loaded_freecad_modules)
+    print(search_package_modules(freecadSearchItems))
+    print(search_package_submodules(FreeCAD))
+    # print(search_package_submodules(freecad))
+
+    
+
 def main() -> None:
     # app = QApplication(sys.argv)
     # FreeCADGui.showMainWindow()  # Apparently it generate better stubs if GUI is up
     # FreeCAD.newDocument(name="get_modules")
 
-    freecadModules = freecad_module_search()
-    print(freecadModules)
+    test_freecad()
 
-    pysideModules = pyside_module_search()
-    print(pysideModules)
+    # freecadModules = freecad_module_search()
+    # print(freecadModules)
+
+    # pysideModules = pyside_module_search()
+    # print(pysideModules)
 
     # sys.exit(app.exec_())
 
