@@ -7,31 +7,60 @@ See the LICENSE.TXT file for more details.
 
 Author : Jared Cook
 """
-import sys
-import re
-import pkgutil
 import inspect
 import itertools
+import pkgutil
+import re
+import sys
 from typing import Dict, List, Pattern
 from types import ModuleType
 
 import FreeCAD
 import FreeCADGui
-import Part
-import libFreeCADBase
-import Mesh
-import Sketcher
+# Built-in FreeCAD workbenches
+import Arch
 import Draft
+import Fem
+import Image
+import Inspection
+import Mesh
+import Part
+import PartDesign
+import Path
+import Points
+import Raytracing
+import ReverseEngineering
+import Robot
+import Sketcher
+import TechDraw
+import Test
+import Web
+
 import PySide2
 from PySide2.QtWidgets import QApplication
 
-freecadSearchItems: List[Pattern] = [re.compile(r"^.*freecad.*$(?i)"),
-                                     re.compile(r"^.*part.*$(?i)"),
-                                     re.compile(r"^.*mesh.*$(?i)"),
-                                     re.compile(r"^.*sketcher.*$(?i)"),
-                                     re.compile(r"^.*draft.*$(?i)")]
-pysideSearchItems: List[Pattern] = [re.compile(r"^.*pyside.*$(?i)")]
 
+## link: https://wiki.freecadweb.org/Workbenches
+freecadSearchItems: List[Pattern] = [re.compile(r"^.*freecad.*$(?i)"),
+                                     re.compile(r"^Arch$(?i)"),
+                                     re.compile(r"^Draft$(?i)"),
+                                     re.compile(r"^.*draw.*$(?i)"),
+                                     re.compile(r"^.*fem.*$(?i)"),
+                                     re.compile(r"^.*image.*$(?i)"),
+                                     re.compile(r"^.*inspection.*$(?i)"),
+                                     re.compile(r"^.*mesh.*$(?i)"),
+                                     re.compile(r"^.*part.*$(?i)"),
+                                     re.compile(r"^Path$(?i)"),
+                                     re.compile(r"^Points$(?i)"),
+                                     re.compile(r"^.*raytracing.*$(?i)"),
+                                     re.compile(r"^.*reverseengineering.*$(?i)"),
+                                     re.compile(r"^.*robot.*$(?i)"),
+                                     re.compile(r"^.*sketcher.*$(?i)"),
+                                     re.compile(r"^.*techdraw.*$(?i)"),
+                                     re.compile(r"^.*test.*$(?i)"),
+                                     re.compile(r"^Web$(?i)")]
+
+pysideSearchItems: List[Pattern] = [re.compile(r"^.*pyside.*$(?i)")]
 freecadPath: str = "/usr/lib/freecad-python3/lib/"
 
 ## Regex Search a list of Module Patterns for every imported Module.
@@ -108,6 +137,7 @@ def test_freecad():
     # print(loaded_freecad_modules)
     print(search_package_modules(freecadSearchItems))
     print(search_package_submodules(FreeCAD))
+    # print(search_package_submodules(Base))
     # print(search_package_submodules(freecad))
 
     
@@ -129,5 +159,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 

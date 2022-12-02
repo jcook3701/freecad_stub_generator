@@ -25,17 +25,17 @@ import get_modules
 ## freeCAD_stubgen
 #
 # Stub Generator for FreeCAD, FreeCADgui, & PySide2.
-class freeCAD_stubgen:
+class FreecadStubgen:
 
-    ## @var STUBSPATH
-    # Path where generated stubs will be exported.y
-    ## @var FREECAD_MODULES
+    ## @var _stubsPath
+    # Path where generated stubs will be exported. This is defaulted to the 
+    ## @var _freecadModules
     # 
-    ## @var FREECAD_PATH
+    ## @var _freecadPath
     #
-    ## @var PYSIDE2_MODULES
+    ## @var _pyside2Modules
     #
-    ## @var PYSIDE2_PATH
+    ## @var _pyside2Path
     #
     
     ## The constructor for the freeCAD_stubgen class.
@@ -43,17 +43,12 @@ class freeCAD_stubgen:
     # @param stubs_path
     # @param freeCAD_modules_enable
     # @param pySide_modules_enable
-    def __init__(self, stubs_path: str = "",
+    def __init__(self,
+                 stubs_path: str = os.path.expanduser('~') + "/.python3_stubs/",
                  freeCAD_modules_enable: bool = False,
                  pySide_modules_enable: bool = False):
 
-        path = ""
-        if(stubs_path == path):
-            path = os.path.expanduser('./out/')
-        else:
-            path = stubs_path
-
-        self._stubsPath = path
+        self._stubsPath = stubs_path
         self.generate_stubs_dir(self._stubsPath)
 
         self._freecadModules = []
@@ -64,7 +59,6 @@ class freeCAD_stubgen:
             print(self._freecadModules)
             freecad_stub_options = self.stub_options(
                 output_path=self._freecadPath,
-                # search_path=[get_modules.freecadPath],
                 modules_list=self._freecadModules
             )
             stubgen.generate_stubs(freecad_stub_options)
@@ -116,7 +110,7 @@ class freeCAD_stubgen:
             include_private=True,
             output_dir=output_path,
             modules=list(modules_list),
-            packages=["FreeCAD"],
+            packages=[],
             files=[],
             verbose=False,
             quiet=True,
@@ -127,16 +121,15 @@ class freeCAD_stubgen:
 def main() -> None:
     """Generate freecad stubs"""
     app = QApplication(sys.argv)
-    FreeCADGui.showMainWindow()  # Apparently it generate better stubs if GUI is up
+    # FreeCADGui.showMainWindow()  # Apparently it generate better stubs if GUI is up
     FreeCAD.newDocument(name="Python FreeCAD Stubs")
-    freeCAD_stubgen(
+    FreecadStubgen(
         stubs_path=os.path.expanduser('~') + "/.python3_stubs/",
         freeCAD_modules_enable=True,
         pySide_modules_enable=False)
 
-    
-
     sys.exit(app.exec_())
+
 
 if __name__ == "__main__":
     main()
