@@ -1,0 +1,42 @@
+
+---
+title: freecad-stub-generator
+description: freecad-stub-generator
+remote_theme: pmarsceill/just-the-docs
+ga_tracking: "G-C7PWLWSHB9"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-github-metadata
+  - jekyll-include-cache
+  - jekyll-sitemap
+
+kramdown:
+  auto_ids: true
+
+logo: /assets/freeCAD-icons/icon128.png
+repo_name: freecad-stub-generator
+baseurl: "/freecad-stub-generator"
+repo_url: "https://github.com/jcook3701/freecad_stub_generator"
+nav_enabled: true
+search_enabled: true
+
+# Aux links for the upper right navigation
+aux_links:
+  "freeCAD Sub Generator on GitHub":
+    - "//github.com/jcook3701/freecad-stub-generator"
+
+# Makes Aux links open in a new tab. Default is false
+aux_links_new_tab: false
+
+# Exclude files/folders from Jekyll processing
+exclude:
+  - node_modules
+  - .DS_Store
+  - Gemfile
+  - Gemfile.lock
+
+# Optional SEO metadata
+seo:
+  title: freeCAD Sub Generator Documentation
+  description: Full code documentation for the freeCAD Sub Generator project

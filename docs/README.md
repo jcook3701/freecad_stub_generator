@@ -1,10 +1,12 @@
-# freecad-stub-generator
+# freecad-stub-generator (Python3)
 
+
+## Overview
 __Description:__ This project is intended to generate FreeCAD and PySide2 stubs for Python3.  
 
 This project uses [mypy.stubgen](https://github.com/python/mypy/blob/master/mypy/stubgen.py) to generate stubs for FreeCAD modules and sub-modules.  
 
-# Project Initialization:
+## Project Initialization:
 1. Clone project repository from GitHub: ```$ git clone git@github.com:jcook3701/freecad_stub_generator.git```  
 2. Create a virtual Python3 environment with the below command.  
 ```shell
@@ -23,7 +25,7 @@ $ python3 -m pip install requirements.txt
 $ source .env
 ```
 
-# Project Utilization:
+## Project Utilization:
 1. Source the project environment variable file that contains needed ```$PATH``` files for this project.  
 ```shell
 $ source .env
@@ -38,7 +40,7 @@ $ source venv/bin/activate
 $ python3 freecad_stub_generator/freecad_stub_generator.py
 ```
 
-# Generating Documentation:
+## Generating Documentation:
 1. Run the doxygen command and the documentation will be generated in the docs file.  
 ```shell
 $ doxygen
@@ -48,11 +50,11 @@ $ doxygen
 $ ./freecad-stub-generator/docs/html/index.html
 ```
 
-# Context
+## Context
 This stubs generator was inspired by the following projects:  
 * [freecad-stubs](https://github.com/CyrilWaechter/freecad-stubs)  
 * [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs)  
 
-# Known issues
+## Known issues
 * Does not generate stubs for the following sub-modules:
     * FreeCAD.flatmesh
