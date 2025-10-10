@@ -2,9 +2,9 @@ name: CI - Lint and Typecheck
 
 on:
   push:
-    branches: [main, dev]
+    branches: [master, develop]
   pull_request:
-    branches: [main, dev]
+    branches: [master, develop]
 
 jobs:
   lint-and-typecheck:
