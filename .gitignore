@@ -1,11 +1,13 @@
+
+*.bak
+*.old
+*.save
 *.tmp
+*.tmp.*
 .#*
 
 .vscode/
 .venv/
-tests/
-
-
 out/
 
 .mypy_cache/
