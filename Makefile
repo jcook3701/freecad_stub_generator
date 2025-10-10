@@ -107,7 +107,10 @@ jekyll-serve: docs
 run: install-system
 	export QT_QPA_PLATFORM=$(QT_QPA_PLATFORM) && \
 	export PYTHONPATH=$(PYTHONPATH) && \
-	$(ACTIVATE_SYS) && $(PYTHON) -m freecad_stub_generator.freecad_stub_generator
+	$(ACTIVATE_SYS) && $(PYTHON) -m freecad_stub_generator.freecad_stub_generator \
+		--stubs-path ./stubs \
+	        --freecad \
+		--pyside
 
 # Clean build artifacts
 clean:
