@@ -2,11 +2,10 @@
 """Module to discover FreeCAD and PySide2 modules.
 
 © All rights reserved. Jared Cook
-
 See the LICENSE.TXT file for more details.
-
 Author: Jared Cook
 """
+
 import os
 import itertools
 import pkgutil
@@ -85,11 +84,11 @@ def freecad_module_search() -> List[str]:
     """Return all FreeCAD modules and submodules."""
     modules = search_package_modules(freecadSearchItems)
     sub_modules = search_package_submodules(FreeCAD)
-    return modules + sub_modules
+    return list(set(modules + sub_modules))
 
 
 def pyside_module_search() -> List[str]:
     """Return all PySide2 modules and submodules."""
     modules = search_package_modules(pysideSearchItems)
     sub_modules = search_package_submodules(PySide2)
-    return modules + sub_modules
+    return list(set(modules + sub_modules))

@@ -8,6 +8,7 @@
 
 .vscode/
 .venv/
+.venv-system/
 out/
 
 .mypy_cache/

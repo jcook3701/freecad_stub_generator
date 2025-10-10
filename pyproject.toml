@@ -13,13 +13,7 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-  "mypy>=1.10",
-  "ruff>=0.6.0",
-  "pytest>=8.0",
-  "sphinx>=7.0",
-  "sphinx-markdown-builder>=0.5.3",
-  "sphinx-autodoc-typehints>=1.24",
-  "myst-parser>=0.18"
+  "mypy==1.9",
 ]
 keywords = ["python", "freecad", "stubs", "PySide2"]
 classifiers = [
@@ -29,6 +23,18 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: POSIX :: Linux"
 ]
+
+# Optional dependencies (like devDependencies in JS)
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6.0",
+  "pytest>=8.0",
+  "sphinx>=7.0",
+  "sphinx-markdown-builder>=0.5.3",
+  "sphinx-autodoc-typehints>=1.24",
+  "myst-parser>=0.18"
+]
+
 
 [tool.setuptools.packages.find]
 where = ["src"]
