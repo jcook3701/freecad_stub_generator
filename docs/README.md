@@ -10,15 +10,29 @@ This project uses [mypy.stubgen](https://github.com/python/mypy/blob/master/mypy
 1. Clone project repository from GitHub: ```$ git clone git@github.com:jcook3701/freecad_stub_generator.git```  
 2. Create a virtual Python3 environment with the below command.  
 ```shell
-$ python3 -m venv --system-site-packages venv
+$ python3 -m venv --system-site-packages .venv
 ```
+3.
+``` shell
+$ pip install --upgrade pip setuptools wheel
+```
+4. 
+``` shell
+$ pip install -e ".[dev]"
+```
+5.
+``` shell
+$ 
+```
+
+
 3. Source the python the newly created python environment.  
 ```shell
-$ source venv/bin/activate
+$ source .venv/bin/activate
 ```
 4. Install packages from requirements.txt file.  
 ```shell
-$ python3 -m pip install requirements.txt
+$ python3 -m pip install -r requirements.txt
 ```
 5. Make sure you check your IDE `$HOME/.python3_stubs` for stubs. eg. for vscode/code-oss you can source the included `.env` file that points defaults to the system FreeCAD package.  
 ```shell

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freecad_stub_generator"
+version = "0.0.1"
+description = "Generate FreeCAD Python stubs for IDE autocompletion."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Jared Cook", email = "you@example.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+  "mypy>=1.10",
+  "ruff>=0.6.0",
+  "pytest>=8.0",
+  "sphinx>=7.0",
+  "sphinx-autodoc-typehints>=1.24",
+  "myst-parser>=0.18"
+]
+keywords = ["python", "freecad", "stubs", "PySide2"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ruff (linter, formatter, import sorter)
+[tool.ruff]
+line-length = 88
+src = ["src"]
+target-version = "py39"
+select = ["E", "F", "I", "N", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+
+# Mypy (type checker)
+[tool.mypy]
+python_version = "3.9"
+mypy_path = "src"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-v", "--maxfail=1", "--disable-warnings"]
+
+# Optional entry point (lets you run with `python -m freecad_stub_generator`)
+[project.scripts]
+freecad-stubgen = "freecad_stub_generator.__main__:main"
