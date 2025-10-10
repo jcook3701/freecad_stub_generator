@@ -22,13 +22,23 @@ release = '1.0.0'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
+# Mock imports that aren't available in your environment
+autodoc_mock_imports = [
+    "PySide2",
+    "FreeCAD",
+    "FreeCADGui",
+]
+
 # Extensions: MyST for Markdown + autodoc for docstrings
 extensions = [
     'myst_parser',
     'sphinx.ext.autodoc',
     'sphinx.ext.napoleon',   # Supports Google/NumPy style docstrings
     'sphinx.ext.viewcode',   # Adds links to source code
+    'sphinx.ext.autosummary',    
 ]
+
+autosummary_generate = True
 
 # Source file suffixes: support both .rst and .md
 source_suffix = {
@@ -52,3 +62,24 @@ autodoc_default_options = {
     'undoc-members': True,
     'show-inheritance': True,
 }
+
+# -- Skip module docstrings (remove headers like © All rights reserved) -----
+
+
+import re
+
+def clean_module_docstring(app, what, name, obj, options, lines):
+    """
+    Remove the '© All rights reserved' and author/license lines from module docstrings.
+    Only modifies module-level docstrings.
+    """
+    if what == "module":
+        # Remove lines that match the boilerplate
+        cleaned_lines = [
+            line for line in lines
+            if not re.match(r"© All rights reserved|See the LICENSE.TXT|Author:", line)
+        ]
+        lines[:] = cleaned_lines  # update the docstring lines in place
+
+def setup(app):
+    app.connect("autodoc-process-docstring", clean_module_docstring)
