@@ -7,17 +7,18 @@ See the LICENSE.TXT file for more details.
 
 Author: Jared Cook
 """
+import os
 import itertools
 import pkgutil
 import re
 import sys
-from typing import List, Pattern
+from typing import List, Pattern, Any
 
 import FreeCAD
 import PySide2
 
 # Regex patterns to match FreeCAD modules and workbenches
-freecadSearchItems: List[Pattern] = [
+freecadSearchItems: List[Pattern[str]] = [
     re.compile(r"^.*freecad.*$(?i)"),
     re.compile(r"^Arch$(?i)"),
     re.compile(r"^Draft$(?i)"),
@@ -39,44 +40,42 @@ freecadSearchItems: List[Pattern] = [
 ]
 
 # Regex patterns to match PySide2 modules
-pysideSearchItems: List[Pattern] = [re.compile(r"^.*pyside.*$(?i)")]
+pysideSearchItems: List[Pattern[str]] = [re.compile(r"^.*pyside.*$(?i)")]
 
 
-def search_package_modules(queries: List[Pattern]) -> List[str]:
+def search_package_modules(queries: List[Pattern[str]]) -> List[str]:
     """Search all imported modules for names matching the regex patterns."""
-    availableModules = sys.modules.keys()
+    available_modules = sys.modules.keys()
 
-    def regex_search(query: Pattern, module: str) -> List[str]:
+    def regex_search(query: Pattern[str], module: str) -> List[str]:
         results = re.findall(query, module)
         return list(filter(None, results))
 
-    foundModules = list(
+    found_modules = list(
         itertools.chain(
-            *map(
-                lambda query: list(
-                    itertools.chain(*map(lambda module: regex_search(query, module), availableModules))
-                ),
-                queries,
-            )
+            *[
+                list(itertools.chain(*[regex_search(query, module) for module in available_modules]))
+                for query in queries
+            ]
         )
     )
-    return foundModules
+    return found_modules
 
 
-def search_package_submodules(package) -> List[str]:
+def search_package_submodules(package: Any) -> List[str]:
     """Return a list of submodules for the specified package."""
     prefix = package.__name__ + "."
-    package_path = list(package.__path__)
+    package_path: List[str] = list(package.__path__)
 
     def walk_submodule_path(prefix: str, path: List[str]) -> List[str]:
-        result = []
+        result: List[str] = []
         for importer, module_name, is_pkg in pkgutil.iter_modules(path, prefix):
             result.append(module_name)
         return result
 
     results = list(
         itertools.chain(
-            *map(lambda path: walk_submodule_path(prefix, path.split(os.sep)), package_path)
+            *[walk_submodule_path(prefix, path.split(os.sep)) for path in package_path]
         )
     )
     return results

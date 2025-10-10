@@ -1,7 +1,4 @@
-# coding: utf-8
-"""FreeCAD & PySide2 stub generator using mypy.stubgen.
-
-© All rights reserved. Jared Cook
+"""© All rights reserved. Jared Cook
 See the LICENSE.TXT file for more details.
 
 Author: Jared Cook
@@ -30,7 +27,7 @@ class FreecadStubgen:
         self.generate_stubs_dir(self._stubsPath)
 
         # FreeCAD modules
-        self._freecadModules = []
+        self._freecadModules: List[str] = []
         self._freecadPath = self._stubsPath
         if freeCAD_modules_enable:
             self._freecadModules = get_modules.freecad_module_search()
@@ -38,11 +35,13 @@ class FreecadStubgen:
             freecad_stub_options = self.stub_options(
                 output_path=self._freecadPath,
                 modules_list=self._freecadModules,
+                inspect=False,
+                include_docstrings=True,
             )
             stubgen.generate_stubs(freecad_stub_options)
 
         # PySide2 modules
-        self._pyside2Modules = []
+        self._pyside2Modules: List[str] = []
         self._pyside2Path = self._stubsPath
         if pySide_modules_enable:
             self._pyside2Modules = get_modules.pyside_module_search()
@@ -50,6 +49,8 @@ class FreecadStubgen:
             pyside2_stub_options = self.stub_options(
                 output_path=self._pyside2Path,
                 modules_list=self._pyside2Modules,
+                inspect=False,
+                include_docstrings=True,
             )
             stubgen.generate_stubs(pyside2_stub_options)
 
@@ -63,6 +64,8 @@ class FreecadStubgen:
         output_path: str,
         search_path: List[str] = [""],
         modules_list: List[str] = [""],
+        inspect: bool = False,
+        include_docstrings: bool = True,
     ) -> Options:
         """Return mypy.stubgen Options for stub generation."""
         return Options(
@@ -81,6 +84,8 @@ class FreecadStubgen:
             verbose=False,
             quiet=True,
             export_less=False,
+            inspect=inspect,
+            include_docstrings=include_docstrings,
         )
 
 
