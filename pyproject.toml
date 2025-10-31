@@ -7,68 +7,128 @@ name = "freecad_stub_generator"
 version = "0.0.1"
 description = "Generate FreeCAD Python stubs for IDE autocompletion."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-  { name = "Jared Cook", email = "you@example.com" }
+  { name = "Jared Cook", email = "jcook3701@gmail.com" }
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
-  "mypy==1.9",
+  "myst-parser>=0.18"
 ]
-keywords = ["python", "freecad", "stubs", "PySide2"]
+keywords = [
+  "python",
+  "freecad",
+  "stubs",
+  "PySide2"
+]
 classifiers = [
-  "Development Status :: 3 - Alpha",
-  "Intended Audience :: Developers",
-  "Intended Audience :: Education",
   "Programming Language :: Python :: 3",
-  "Operating System :: POSIX :: Linux"
+  "Operating System :: POSIX :: Linux",
 ]
+
+[tool.setuptools.packages.find]
+include = [
+  "src",
+  "tests",
+]
+
+[project.urls]
+Homepage = "https://github.com/jcook3701/freecad_stub_generator"
+Repository = "https://github.com/jcook3701/freecad_stub_generator"
+Documentation = "https://github.com/jcook3701/freecad_stub_generator/docs/jekyll"
 
 # Optional dependencies (like devDependencies in JS)
 [project.optional-dependencies]
 dev = [
-  "ruff>=0.6.0",
+  "ruff>=0.14.0",
+  "mypy==1.9",
   "pytest>=8.0",
-  "sphinx>=7.0",
-  "sphinx-markdown-builder>=0.5.3",
-  "sphinx-autodoc-typehints>=1.24",
-  "myst-parser>=0.18"
+  "yamllint>=1.0",
 ]
-
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
+docs = [
+  "sphinx>=8.0",
+  "sphinx-rtd-theme>=3.0",
+  "sphinx-markdown-builder>=0.6",
+  "sphinx-autodoc-typehints>=3.5",
+]
+# ====================================
 # Ruff (linter, formatter, import sorter)
+# ====================================
 [tool.ruff]
-line-length = 88
+target-version = "py311"
+# Directories to lint and format
 src = ["src"]
-target-version = "py39"
-select = ["E", "F", "I", "N", "UP", "B"]
-ignore = ["E501"]
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-line-ending = "lf"
+# Exclude these paths
+exclude = [
+  ".venv",
+  "build",
+  "dist",
+  "__pycache__",
+  "docs",
+  "*.egg-info",
+  ".git",
+  ".github",
+]
+# Maximum line length
+line-length = 120
 
 [tool.ruff.lint]
 fixable = ["ALL"]
 
-# Mypy (type checker)
+# Enable linting rules
+select = [
+  "W",  # PyCodeStyle warnings
+  "E",  # pycodestyle errors
+  "F",  # pyflakes
+  "I",  # isort (import sorting)
+  "N",  # pep8-naming
+  "UP", # pyupgrade
+  "B",  # flake8-bugbear
+  "A",  # flake8-builtins
+  "PL", # pylint-style checks
+]
+
+# Ignore specific rules
+ignore = [
+  "E501",  # line too long (handled by formatter)
+  "PLR2004",  # magic value comparison
+  "B008",  # function call in default argument
+]
+
+# ====================================
+# Import sorting (Python helper scripts)
+# ====================================
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["freecad_stub_generator"]
+# ====================================
+# Formatter configuration
+# Ruff also formats YAML, TOML, and Markdown
+# ====================================
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+skip-magic-trailing-comma = false
+# ====================================
+# Mypy (type checker) Configuration
+# ====================================
 [tool.mypy]
-python_version = "3.9"
+python_version = 3.11
 mypy_path = "src"
 strict = true
 warn_unused_ignores = true
 disallow_untyped_defs = true
 ignore_missing_imports = true
-
+# ====================================
 # Pytest configuration
+# ====================================
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-v", "--maxfail=1", "--disable-warnings"]
-
+# ====================================
 # Optional entry point (lets you run with `python -m freecad_stub_generator`)
+# ====================================
 [project.scripts]
 freecad-stubgen = "freecad_stub_generator.__main__:main"

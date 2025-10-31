@@ -38,6 +38,11 @@ extensions = [
     'sphinx.ext.autosummary',    
 ]
 
+myst_enable_extensions = [
+    "colon_fence",
+    "deflist",
+]
+
 autosummary_generate = True
 
 # Source file suffixes: support both .rst and .md
@@ -81,5 +86,24 @@ def clean_module_docstring(app, what, name, obj, options, lines):
         ]
         lines[:] = cleaned_lines  # update the docstring lines in place
 
+from sphinx.application import Sphinx
+
+def add_yaml_front_matter(app: Sphinx, docname, source):
+    """
+    Prepend YAML front-matter to every generated Markdown page.
+    """
+
+    if app.builder.name != "markdown":
+        return
+    # Force ASCII hyphens
+    fm = "---\n"
+    fm += f"title: {docname}\n"
+    fm += "layout: default\n"
+    fm += "nav_order: 1\n"
+    fm += "---\n\n"
+
+    source[0] = fm + source[0]  # source is a list of one string
+
 def setup(app):
     app.connect("autodoc-process-docstring", clean_module_docstring)
+    app.connect('source-read', add_yaml_front_matter)

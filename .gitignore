@@ -6,6 +6,10 @@
 *.tmp.*
 .#*
 
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
 .vscode/
 .venv/
 .venv-system/
