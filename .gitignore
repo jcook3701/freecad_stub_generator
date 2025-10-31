@@ -6,15 +6,15 @@
 *.tmp.*
 .#*
 
-.mypy_cache/
-.pytest_cache/
-.ruff_cache/
 
 .vscode/
 .venv/
 .venv-system/
-stubs/
-
+.pytest_cache/
 .mypy_cache/
+.ruff_cache/
+*.egg-info/
 __pycache__/
+dist/
 
+stubs/

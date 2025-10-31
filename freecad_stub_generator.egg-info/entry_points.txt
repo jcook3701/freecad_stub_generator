@@ -1,2 +1,0 @@
-[console_scripts]
-freecad-stubgen = freecad_stub_generator.__main__:main
