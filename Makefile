@@ -20,7 +20,7 @@ JEKYLL_OUTPUT_DIR = $(JEKYLL_DIR)/sphinx
 # --------------------------------------------------
 # 🐍 Python / Virtual Environment ⚙️
 # --------------------------------------------------
-PYTHON := python3
+PYTHON := python3.11
 VENV_DIR = .venv
 VENV_SYS_DIR = .venv-system
 # --------------------------------------------------

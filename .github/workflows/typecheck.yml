@@ -1,3 +1,5 @@
+# typecheck
+---
 name: Typecheck
 
 on:
@@ -7,7 +9,7 @@ on:
     branches: [master, develop]
 
 jobs:
-  lint-and-typecheck:
+  typecheck:
     runs-on: ubuntu-latest
 
     steps:
