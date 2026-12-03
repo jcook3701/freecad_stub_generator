@@ -1,7 +1,7 @@
 # 02-feature-request.yml for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 ---
 name: 💡 Feature Request
 description: Suggest an idea for this cookiecutter template.
