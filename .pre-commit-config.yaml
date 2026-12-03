@@ -1,0 +1,59 @@
+# pre-commit-config.yaml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: MIT
+---
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md, --markdown-linebreak-ext=mdx]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+        exclude: '{{ cookiecutter.project_slug }}/.*'
+      - id: check-json
+        exclude: '{{ cookiecutter.project_slug }}/.*'
+      - id: check-toml
+        exclude: '{{ cookiecutter.project_slug }}/.*'
+      - id: detect-private-key
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: check-symlinks
+
+  - repo: https://github.com/psf/black
+    rev: 26.10.1
+    hooks:
+      - id: black
+        exclude: '{{ cookiecutter.project_slug }}/.*'
+
+  - repo: local
+    hooks:
+      - id: generate-docs
+        name: Generate Documentation
+        entry: make build-docs
+        language: system
+        always_run: true
+        pass_filenames: false
+
+  - repo: https://github.com/streetsidesoftware/cspell-cli
+    rev: v10.5.0
+    hooks:
+      - id: cspell
+        stages: [commit-msg]
+        entry: >-
+          bash -c 'exec cspell-cli --config ./cspell.json --no-gitignore
+          --must-find-files stdin://commit-message.txt < "$1"' --
+        args: []
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]

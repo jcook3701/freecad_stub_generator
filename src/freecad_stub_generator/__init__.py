@@ -1,4 +1,3 @@
-# coding: utf-8
 """FreeCAD Stub Generator Package
 
 © All rights reserved. Jared Cook

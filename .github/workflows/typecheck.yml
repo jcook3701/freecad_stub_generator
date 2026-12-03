@@ -1,29 +1,29 @@
-# typecheck
+# typecheck.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Jared Cook
+# SPDX-License-Identifier: MIT
 ---
-name: Typecheck
+name: Mypy typecheck
 
-on:
-  push:
-    branches: [master, develop]
-  pull_request:
-    branches: [master, develop]
+on: [push, pull_request]
 
 jobs:
   typecheck:
+    name: Typecheck
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v4
+      - name: Set up Python
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install mypy
         run: |
-          make install
+          make python-install
 
       - name: Run typecheck
         run: |

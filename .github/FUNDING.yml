@@ -1,5 +1,8 @@
-# These are supported funding model platforms
+# FUNDING.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: MIT
 ---
 
-# github: [jcook3701]
-buy_me_a_coffee: jcook3701
+# github: ["jcook3701"]
+buy_me_a_coffee: "jcook3701"

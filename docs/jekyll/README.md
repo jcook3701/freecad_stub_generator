@@ -16,13 +16,13 @@ $ python3 -m venv --system-site-packages .venv
 ``` shell
 $ pip install --upgrade pip setuptools wheel
 ```
-4. 
+4.
 ``` shell
 $ pip install -e ".[dev]"
 ```
 5.
 ``` shell
-$ 
+$
 ```
 
 

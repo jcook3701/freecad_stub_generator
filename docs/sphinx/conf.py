@@ -9,15 +9,17 @@ import sys
 # -- Path setup --------------------------------------------------------------
 
 # Add the source directory to sys.path so Sphinx can find your package
-sys.path.insert(0, os.path.abspath('../../src'))
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
+)
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'freecad_stub_generator'
-copyright = '2025, Jared Cook'
-author = 'Jared Cook'
-release = '1.0.0'
+project = "freecad_stub_generator"
+copyright = "2025, Jared Cook"
+author = "Jared Cook"
+release = "0.0.1"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -31,11 +33,12 @@ autodoc_mock_imports = [
 
 # Extensions: MyST for Markdown + autodoc for docstrings
 extensions = [
-    'myst_parser',
-    'sphinx.ext.autodoc',
-    'sphinx.ext.napoleon',   # Supports Google/NumPy style docstrings
-    'sphinx.ext.viewcode',   # Adds links to source code
-    'sphinx.ext.autosummary',    
+    "myst_parser",
+    "sphinx_markdown_builder",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",  # Supports Google/NumPy style docstrings
+    "sphinx.ext.viewcode",  # Adds links to source code
+    "sphinx.ext.autosummary",
 ]
 
 myst_enable_extensions = [
@@ -47,31 +50,32 @@ autosummary_generate = True
 
 # Source file suffixes: support both .rst and .md
 source_suffix = {
-    '.rst': 'restructuredtext',
-    '.md': 'markdown',
+    ".rst": "restructuredtext",
+    ".md": "markdown",
 }
 
 # Templates and exclusions
-templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+templates_path = ["_templates"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'alabaster'
-html_static_path = ['_static']
+html_theme = "alabaster"
+html_static_path = []
 
 # Optional: show class members by default in the sidebar
 autodoc_default_options = {
-    'members': True,
-    'undoc-members': True,
-    'show-inheritance': True,
+    "members": True,
+    "undoc-members": True,
+    "show-inheritance": True,
 }
 
 # -- Skip module docstrings (remove headers like © All rights reserved) -----
 
 
 import re
+
 
 def clean_module_docstring(app, what, name, obj, options, lines):
     """
@@ -81,12 +85,15 @@ def clean_module_docstring(app, what, name, obj, options, lines):
     if what == "module":
         # Remove lines that match the boilerplate
         cleaned_lines = [
-            line for line in lines
+            line
+            for line in lines
             if not re.match(r"© All rights reserved|See the LICENSE.TXT|Author:", line)
         ]
         lines[:] = cleaned_lines  # update the docstring lines in place
 
+
 from sphinx.application import Sphinx
+
 
 def add_yaml_front_matter(app: Sphinx, docname, source):
     """
@@ -104,6 +111,7 @@ def add_yaml_front_matter(app: Sphinx, docname, source):
 
     source[0] = fm + source[0]  # source is a list of one string
 
+
 def setup(app):
     app.connect("autodoc-process-docstring", clean_module_docstring)
-    app.connect('source-read', add_yaml_front_matter)
+    app.connect("source-read", add_yaml_front_matter)
