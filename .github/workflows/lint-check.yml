@@ -1,0 +1,28 @@
+# lint-check.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Jared Cook
+# SPDX-License-Identifier: MIT
+---
+name: lint-check
+
+on: [push, pull_request]
+
+jobs:
+  lint-check:
+    name: Lint Check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install Project Dependencies
+        run: |
+          make python-install
+
+      - name: Run project lint checks
+        run: make lint-check

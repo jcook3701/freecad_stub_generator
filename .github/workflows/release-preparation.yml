@@ -1,0 +1,46 @@
+# release-preparation.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Jared Cook
+# SPDX-License-Identifier: MIT
+---
+name: Release Preparation
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-preparation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact production commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install build and validation tools
+        run: python -m pip install "build>=1.3" "twine>=6.2"
+      - name: Build and seal the exact package set
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          python scripts/build_candidate.py --current-version "$version" \
+            --target "$GITHUB_SHA" --output "$RUNNER_TEMP/release-artifacts"
+          cd "$RUNNER_TEMP/release-artifacts"
+          sha256sum -c SHA256SUMS
+          sha256sum release.json
+      - name: Preserve production candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/release-artifacts/
+          if-no-files-found: error

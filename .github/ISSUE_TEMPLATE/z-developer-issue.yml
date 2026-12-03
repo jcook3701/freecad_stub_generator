@@ -1,0 +1,20 @@
+# z-developer-issue.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: MIT
+---
+name: "🛠️ Developer / General Issue"
+description: "Blank template for contributors and maintainers (no form)."
+title: "[Dev]: "
+labels: ["internal"]
+assignees:
+  - jcook3701
+body:
+  - type: textarea
+    id: content
+    attributes:
+      label: Issue Content
+      description: "Free-form text area for developer tasks, refactoring, or general notes."
+      placeholder: "Describe the task or internal update..."
+    validations:
+      required: true
