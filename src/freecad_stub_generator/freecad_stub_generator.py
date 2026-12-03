@@ -1,4 +1,3 @@
-# coding: utf-8
 """FreeCAD Stub Generator Package
 
 © All rights reserved. Jared Cook
@@ -7,14 +6,14 @@ See the LICENSE.TXT file for more details.
 
 Author: Jared Cook
 """
-import sys
-import os
+
 import argparse
-from typing import List
-from PySide2.QtWidgets import QApplication
+import importlib
+import os
+import sys
+
 from mypy import stubgen
 from mypy.stubgen import Options
-import FreeCAD
 
 from . import get_modules
 
@@ -25,16 +24,25 @@ class FreecadStubgen:
     def __init__(
         self,
         stubs_path: str = os.path.expanduser("~/.python3_stubs/"),
-        freeCAD_modules_enable: bool = False,
-        pySide_modules_enable: bool = False,
-    ):
+        freecad_modules_enable: bool = False,
+        pyside_modules_enable: bool = False,
+        **legacy_flags: bool,
+    ) -> None:
+        freecad_modules_enable = legacy_flags.pop(
+            "freeCAD_modules_enable", freecad_modules_enable
+        )
+        pyside_modules_enable = legacy_flags.pop(
+            "pySide_modules_enable", pyside_modules_enable
+        )
+        if legacy_flags:
+            raise TypeError(f"Unexpected arguments: {', '.join(legacy_flags)}")
         self._stubsPath = stubs_path
         self.generate_stubs_dir(self._stubsPath)
 
         # FreeCAD modules
-        self._freecadModules: List[str] = []
+        self._freecadModules: list[str] = []
         self._freecadPath = self._stubsPath
-        if freeCAD_modules_enable:
+        if freecad_modules_enable:
             self._freecadModules = get_modules.freecad_module_search()
             self.generate_stubs_dir(self._freecadPath)
             freecad_stub_options = self.stub_options(
@@ -46,9 +54,9 @@ class FreecadStubgen:
             stubgen.generate_stubs(freecad_stub_options)
 
         # PySide2 modules
-        self._pyside2Modules: List[str] = []
+        self._pyside2Modules: list[str] = []
         self._pyside2Path = self._stubsPath
-        if pySide_modules_enable:
+        if pyside_modules_enable:
             self._pyside2Modules = get_modules.pyside_module_search()
             self.generate_stubs_dir(self._pyside2Path)
             pyside2_stub_options = self.stub_options(
@@ -67,8 +75,8 @@ class FreecadStubgen:
     def stub_options(
         self,
         output_path: str,
-        search_path: List[str] = [""],
-        modules_list: List[str] = [""],
+        search_path: list[str] | None = None,
+        modules_list: list[str] | None = None,
         inspect: bool = False,
         include_docstrings: bool = True,
     ) -> Options:
@@ -77,13 +85,13 @@ class FreecadStubgen:
             pyversion=sys.version_info[:2],
             no_import=False,
             doc_dir="",
-            search_path=search_path,
+            search_path=search_path if search_path is not None else [],
             interpreter="",
             ignore_errors=True,
             parse_only=False,
             include_private=True,
             output_dir=output_path,
-            modules=list(modules_list),
+            modules=list(modules_list or []),
             packages=[],
             files=[],
             verbose=False,
@@ -115,13 +123,15 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    app = QApplication(sys.argv)
-    FreeCAD.newDocument(name="Python FreeCAD Stubs")
+    qt_widgets = importlib.import_module("PySide2.QtWidgets")
+    freecad = importlib.import_module("FreeCAD")
+    app = qt_widgets.QApplication(sys.argv)
+    freecad.newDocument(name="Python FreeCAD Stubs")
 
     FreecadStubgen(
         stubs_path=args.stubs_path,
-        freeCAD_modules_enable=args.freecad,
-        pySide_modules_enable=args.pyside,
+        freecad_modules_enable=args.freecad,
+        pyside_modules_enable=args.pyside,
     )
 
     sys.exit(app.exec_())

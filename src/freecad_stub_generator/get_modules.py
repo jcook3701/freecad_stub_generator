@@ -1,4 +1,3 @@
-# coding: utf-8
 """Module to discover FreeCAD and PySide2 modules.
 
 © All rights reserved. Jared Cook
@@ -6,54 +5,56 @@ See the LICENSE.TXT file for more details.
 Author: Jared Cook
 """
 
-import os
+import importlib
 import itertools
 import pkgutil
 import re
 import sys
-from typing import List, Pattern, Any
-
-import FreeCAD
-import PySide2
+from re import Pattern
+from typing import Any
 
 # Regex patterns to match FreeCAD modules and workbenches
-freecadSearchItems: List[Pattern[str]] = [
-    re.compile(r"^.*freecad.*$(?i)"),
-    re.compile(r"^Arch$(?i)"),
-    re.compile(r"^Draft$(?i)"),
-    re.compile(r"^.*draw.*$(?i)"),
-    re.compile(r"^.*fem.*$(?i)"),
-    re.compile(r"^.*image.*$(?i)"),
-    re.compile(r"^.*inspection.*$(?i)"),
-    re.compile(r"^.*mesh.*$(?i)"),
-    re.compile(r"^.*part.*$(?i)"),
-    re.compile(r"^Path$(?i)"),
-    re.compile(r"^Points$(?i)"),
-    re.compile(r"^.*raytracing.*$(?i)"),
-    re.compile(r"^.*reverseengineering.*$(?i)"),
-    re.compile(r"^.*robot.*$(?i)"),
-    re.compile(r"^.*sketcher.*$(?i)"),
-    re.compile(r"^.*techdraw.*$(?i)"),
-    re.compile(r"^.*test.*$(?i)"),
-    re.compile(r"Web$(?i)"),
+FREECAD_SEARCH_ITEMS: list[Pattern[str]] = [
+    re.compile(r"^.*freecad.*$", re.IGNORECASE),
+    re.compile(r"^Arch$", re.IGNORECASE),
+    re.compile(r"^Draft$", re.IGNORECASE),
+    re.compile(r"^.*draw.*$", re.IGNORECASE),
+    re.compile(r"^.*fem.*$", re.IGNORECASE),
+    re.compile(r"^.*image.*$", re.IGNORECASE),
+    re.compile(r"^.*inspection.*$", re.IGNORECASE),
+    re.compile(r"^.*mesh.*$", re.IGNORECASE),
+    re.compile(r"^.*part.*$", re.IGNORECASE),
+    re.compile(r"^Path$", re.IGNORECASE),
+    re.compile(r"^Points$", re.IGNORECASE),
+    re.compile(r"^.*raytracing.*$", re.IGNORECASE),
+    re.compile(r"^.*reverseengineering.*$", re.IGNORECASE),
+    re.compile(r"^.*robot.*$", re.IGNORECASE),
+    re.compile(r"^.*sketcher.*$", re.IGNORECASE),
+    re.compile(r"^.*techdraw.*$", re.IGNORECASE),
+    re.compile(r"^.*test.*$", re.IGNORECASE),
+    re.compile(r"Web$", re.IGNORECASE),
 ]
 
 # Regex patterns to match PySide2 modules
-pysideSearchItems: List[Pattern[str]] = [re.compile(r"^.*pyside.*$(?i)")]
+PYSIDE_SEARCH_ITEMS: list[Pattern[str]] = [re.compile(r"^.*pyside.*$", re.IGNORECASE)]
 
 
-def search_package_modules(queries: List[Pattern[str]]) -> List[str]:
+def search_package_modules(queries: list[Pattern[str]]) -> list[str]:
     """Search all imported modules for names matching the regex patterns."""
-    available_modules = sys.modules.keys()
+    available_modules = tuple(sys.modules)
 
-    def regex_search(query: Pattern[str], module: str) -> List[str]:
+    def regex_search(query: Pattern[str], module: str) -> list[str]:
         results = re.findall(query, module)
         return list(filter(None, results))
 
     found_modules = list(
         itertools.chain(
             *[
-                list(itertools.chain(*[regex_search(query, module) for module in available_modules]))
+                list(
+                    itertools.chain(
+                        *[regex_search(query, module) for module in available_modules]
+                    )
+                )
                 for query in queries
             ]
         )
@@ -61,34 +62,34 @@ def search_package_modules(queries: List[Pattern[str]]) -> List[str]:
     return found_modules
 
 
-def search_package_submodules(package: Any) -> List[str]:
+def search_package_submodules(package: Any) -> list[str]:
     """Return a list of submodules for the specified package."""
     prefix = package.__name__ + "."
-    package_path: List[str] = list(package.__path__)
+    package_path: list[str] = list(getattr(package, "__path__", ()))
 
-    def walk_submodule_path(prefix: str, path: List[str]) -> List[str]:
-        result: List[str] = []
-        for importer, module_name, is_pkg in pkgutil.iter_modules(path, prefix):
+    def walk_submodule_path(prefix: str, path: list[str]) -> list[str]:
+        result: list[str] = []
+        for _, module_name, _ in pkgutil.iter_modules(path, prefix):
             result.append(module_name)
         return result
 
     results = list(
-        itertools.chain(
-            *[walk_submodule_path(prefix, path.split(os.sep)) for path in package_path]
-        )
+        itertools.chain(*[walk_submodule_path(prefix, [path]) for path in package_path])
     )
     return results
 
 
-def freecad_module_search() -> List[str]:
+def freecad_module_search() -> list[str]:
     """Return all FreeCAD modules and submodules."""
-    modules = search_package_modules(freecadSearchItems)
-    sub_modules = search_package_submodules(FreeCAD)
-    return list(set(modules + sub_modules))
+    package = importlib.import_module("FreeCAD")
+    modules = search_package_modules(FREECAD_SEARCH_ITEMS)
+    sub_modules = search_package_submodules(package)
+    return sorted(set(modules + sub_modules))
 
 
-def pyside_module_search() -> List[str]:
+def pyside_module_search() -> list[str]:
     """Return all PySide2 modules and submodules."""
-    modules = search_package_modules(pysideSearchItems)
-    sub_modules = search_package_submodules(PySide2)
-    return list(set(modules + sub_modules))
+    package = importlib.import_module("PySide2")
+    modules = search_package_modules(PYSIDE_SEARCH_ITEMS)
+    sub_modules = search_package_submodules(package)
+    return sorted(set(modules + sub_modules))

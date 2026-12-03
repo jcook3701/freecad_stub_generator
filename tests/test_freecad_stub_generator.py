@@ -1,36 +1,62 @@
-import sys
+# SPDX-License-Identifier: MIT
+import importlib
+import re
+from pathlib import Path
+from types import ModuleType
 
-# Make sure src is in sys.path so imports work
-import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
+import pytest
 
-from freecad_stub_generator import freecad_stub_generator
-from freecad_stub_generator import get_modules
-
-
-def test_import_package():
-    """Test that the package imports without errors."""
-    assert hasattr(freecad_stub_generator, "FreecadStubgen")
-    assert hasattr(get_modules, "freecad_module_search")
-    assert hasattr(get_modules, "pyside_module_search")
+from freecad_stub_generator import FreecadStubgen, get_modules
 
 
-def test_freecad_stubgen_init(monkeypatch):
-    """Test initializing FreecadStubgen without generating actual stubs."""
-    # Monkeypatch stubgen.generate_stubs to do nothing
-    monkeypatch.setattr("mypy.stubgen.generate_stubs", lambda opts: None)
+def test_freecad_stubgen_init(tmp_path: Path) -> None:
+    # No FreeCAD or Qt installation is required if generation is disabled.
+    target = tmp_path / "stubs"
+    generator = FreecadStubgen(stubs_path=str(target))
+    assert target.is_dir()
+    assert generator._freecadModules == []
+    assert generator._pyside2Modules == []
 
-    stubgen = freecad_stub_generator.FreecadStubgen(
-        stubs_path="./.test_stubs",
+
+def test_case_insensitive_discovery() -> None:
+    assert any(
+        pattern.search("FreeCAD") for pattern in get_modules.FREECAD_SEARCH_ITEMS
+    )
+    assert any(pattern.search("PySide2") for pattern in get_modules.PYSIDE_SEARCH_ITEMS)
+    assert not re.search(r"^freecad$", "other", re.IGNORECASE)
+
+
+def test_non_package_module_has_no_submodules() -> None:
+    assert get_modules.search_package_submodules(ModuleType("FreeCAD")) == []
+
+
+def test_package_discovery(tmp_path: Path) -> None:
+    (tmp_path / "module.py").write_text("VALUE = 1\n")
+    package = ModuleType("example")
+    package.__path__ = [str(tmp_path)]
+    assert get_modules.search_package_submodules(package) == ["example.module"]
+
+
+def test_discovery_loads_runtime_only_when_requested(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    requested: list[str] = []
+
+    def load(name: str) -> ModuleType:
+        requested.append(name)
+        return ModuleType(name)
+
+    monkeypatch.setattr(importlib, "import_module", load)
+    get_modules.freecad_module_search()
+    get_modules.pyside_module_search()
+    assert requested == ["FreeCAD", "PySide2"]
+
+
+def test_legacy_keywords(tmp_path: Path) -> None:
+    FreecadStubgen(
+        stubs_path=str(tmp_path),
         freeCAD_modules_enable=False,
         pySide_modules_enable=False,
     )
-
-    # Check attributes exist
-    assert hasattr(stubgen, "_stubsPath")
-    assert hasattr(stubgen, "_freecadModules")
-    assert hasattr(stubgen, "_pyside2Modules")
-
-    # Cleanup test directory
-    import shutil
-    shutil.rmtree("./.test_stubs", ignore_errors=True)
+    with pytest.raises(TypeError, match="Unexpected arguments"):
+        FreecadStubgen(stubs_path=str(tmp_path), unexpected=True)

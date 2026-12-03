@@ -1,0 +1,30 @@
+# dependency-check.yml for freecad_stub_generator
+#
+# SPDX-FileCopyrightText: Jared Cook
+# SPDX-License-Identifier: MIT
+---
+name: Deptry Dependency Check
+
+on: [push, pull_request]
+
+jobs:
+  dependency-check:
+    name: Dependency Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install deptry
+        run: |
+          make python-install
+
+      - name: Run dependency check
+        run: |
+          make dependency-check

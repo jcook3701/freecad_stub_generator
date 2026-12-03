@@ -1,0 +1,111 @@
+{
+    "__ansible": {
+        "galaxy": false,
+        "lint": false,
+        "molecule": false
+    },
+    "__gcc": {},
+    "__python": {
+        "ansible": false,
+        "bandit": true,
+        "black": true,
+        "build": true,
+        "bump_my_version": true,
+        "codespell": true,
+        "cookiecutter": false,
+        "cookiecutter_project_upgrader": true,
+        "deptry": true,
+        "djlint": false,
+        "jinja2_cli": true,
+        "keywords": [
+            "python3",
+            "cookiecutter",
+            "template",
+            "automation"
+        ],
+        "mypy": true,
+        "nameisok": true,
+        "nutrimatic": true,
+        "package_name": "freecad_stub_generator",
+        "pip_audit": true,
+        "pipdeptree": true,
+        "pre_commit": true,
+        "project_name": "freecad_stub_generator",
+        "pytest": true,
+        "ruff": true,
+        "target_version": "py311",
+        "tomllint": true,
+        "yamllint": true
+    },
+    "__ruby": {
+        "jekyll": true
+    },
+    "__rust": {
+        "git_cliff": true
+    },
+    "__tools": {
+        "docker": false,
+        "git": true,
+        "github": true,
+        "podman": false
+    },
+    "__typescript": {},
+    "__year_range": "2022-2026",
+    "_checkout": "e8cf383c5ad6557aadfadfb3eff15ed9a369ff7d",
+    "_copy_without_render": [],
+    "_default_branch": "main",
+    "_extensions": [
+        "jinja2.ext.do",
+        "jinja2.ext.loopcontrols",
+        "jinja2_time.TimeExtension",
+        "jinja2.ext.debug",
+        "cookiecutter_template_source.TemplateSourceExtension"
+    ],
+    "_hooks": {
+        "post_gen_make_cmds": {
+            "build-docs": false,
+            "changelog": false,
+            "git-init": false,
+            "pre-commit-init": false,
+            "python-install": true
+        }
+    },
+    "_is_sub_template": false,
+    "_is_template_generator": false,
+    "_jinja2_env_vars": {
+        "lstrip_blocks": true,
+        "trim_blocks": true
+    },
+    "_output_dir": "/home/chat-gpt/workbench/reviews/personal-portfolio-modernization/reconciled",
+    "_ros2": {},
+    "_template": "https://github.com/cookscodeinc/python3-cookiecutter.git",
+    "add_community_health_files": true,
+    "add_github_docs": true,
+    "add_pre_commit": true,
+    "add_sphinx_docs": true,
+    "author": "Jared Cook",
+    "buymeacoffee_username": "jcook3701",
+    "changelog": "none",
+    "company": null,
+    "contribution_model": "CLA",
+    "copyright": "Copyright (c) 2022-2026, Jared Cook",
+    "current_year": "2026",
+    "description": "Generate FreeCAD Python stubs for IDE autocompletion.",
+    "email": "jcook3701@gmail.com",
+    "ga_tracking": "G-C7PWLWSHB9",
+    "github_io": "https://jcook3701.github.io/freecad_stub_generator",
+    "github_org": null,
+    "github_username": "jcook3701",
+    "license": "MIT",
+    "linkedin_usercode": "jared-cook-b3585a114",
+    "project_name": "freecad_stub_generator",
+    "project_slug": "freecad_stub_generator",
+    "publication_year": "2022",
+    "python_version": "3.11",
+    "repo_url": "https://github.com/jcook3701/freecad_stub_generator",
+    "template_type": "python",
+    "theme": "just-the-docs/just-the-docs@v0.12.0",
+    "timezone": "America/Los_Angeles",
+    "twitter_username": "",
+    "version": "0.0.1"
+}
