@@ -1,7 +1,7 @@
 # release_plan.py for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 """Calculate a release plan without changing files, tags, branches or remotes."""
 

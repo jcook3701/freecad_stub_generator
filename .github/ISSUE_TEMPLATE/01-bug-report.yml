@@ -1,7 +1,7 @@
 # 01-bug-report.yml for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 ---
 name: 🐞 Bug Report
 description: File a bug report for this template.

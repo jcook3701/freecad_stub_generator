@@ -1,7 +1,7 @@
 # typecheck.yml for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 ---
 name: Mypy typecheck
 

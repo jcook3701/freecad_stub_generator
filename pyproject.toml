@@ -1,7 +1,7 @@
 # pyproject.toml for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 
 [build-system]
@@ -16,7 +16,7 @@ authors = [
   { name = "Jared Cook", email = "jcook3701@gmail.com" }
 ]
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [

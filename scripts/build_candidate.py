@@ -1,7 +1,7 @@
 # build_candidate.py for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 """Build and seal a Python package set without publishing or modifying tracked files."""
 

@@ -1,7 +1,7 @@
 # cliff.toml for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 # Git-Cliff config for hybrid changelog system
 [git]
