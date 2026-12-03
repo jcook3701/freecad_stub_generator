@@ -30,4 +30,4 @@ Existing documentation is preserved in `docs/jekyll` and `docs/sphinx`.
 Inspired by [freecad-stubs](https://github.com/CyrilWaechter/freecad-stubs)
 and [freecad-python-stubs](https://github.com/Vanuan/freecad-python-stubs).
 
-Distributed under the original MIT license in [LICENSE](LICENSE).
+Distributed under [GPL-3.0-or-later](LICENSE). Previously granted rights for historical versions remain unaffected. See the versioned [contributor agreement](cla/v3/agreement.md).

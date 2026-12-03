@@ -1,7 +1,7 @@
 # Makefile for freecad_stub_generator
 #
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # --------------------------------------------------
 # ⚙️ Environment Settings
 # --------------------------------------------------
@@ -68,7 +68,7 @@ PROJECT_SLUG := freecad_stub_generator
 DESCRIPTION := "Generate FreeCAD Python stubs for IDE autocompletion."
 AUTHOR := "Jared Cook"
 EMAIL := jcook3701@gmail.com
-LICENSE := MIT
+LICENSE := GPL-3.0-or-later
 COPYRIGHT := "Copyright (c) 2022-2026, Jared Cook"
 VERSION := 0.0.1
 RELEASE := v$(VERSION)
