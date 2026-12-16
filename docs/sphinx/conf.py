@@ -17,7 +17,7 @@ sys.path.insert(
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "freecad_stub_generator"
-copyright = "2025, Jared Cook"
+copyright = "2022-2026, Jared Cook"
 author = "Jared Cook"
 release = "0.0.1"
 
@@ -26,6 +26,8 @@ release = "0.0.1"
 
 # Mock imports that aren't available in your environment
 autodoc_mock_imports = [
+    "PySide",
+    "PySide6",
     "PySide2",
     "FreeCAD",
     "FreeCADGui",
