@@ -109,7 +109,7 @@ template.
 ## License
 
 Copyright (c) 2022-2026, Jared Cook. Distributed under
-[GPL-3.0-or-later](https://github.com/jcook3701/freecad_stub_generator/blob/main/LICENSE). Previously granted rights for historical versions
+[GPL-3.0-or-later](https://github.com/jcook3701/freecad_stub_generator/blob/main/LICENSE.md). Previously granted rights for historical versions
 remain unaffected.
 
 ## Known issues

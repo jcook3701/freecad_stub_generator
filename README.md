@@ -109,5 +109,5 @@ template.
 ## License
 
 Copyright (c) 2022-2026, Jared Cook. Distributed under
-[GPL-3.0-or-later](LICENSE). Previously granted rights for historical versions
+[GPL-3.0-or-later](LICENSE.md). Previously granted rights for historical versions
 remain unaffected.
