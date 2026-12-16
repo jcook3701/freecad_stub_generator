@@ -30,6 +30,7 @@ stubs/
 # =========================================
 # Python project ignores
 # =========================================
+.env
 .venv/
 .mypy_cache/
 .pytest_cache/
