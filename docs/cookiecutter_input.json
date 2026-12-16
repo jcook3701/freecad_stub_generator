@@ -76,7 +76,7 @@
         "lstrip_blocks": true,
         "trim_blocks": true
     },
-    "_output_dir": "/home/chat-gpt/workbench/reviews/personal-portfolio-modernization/reconciled",
+    "_output_dir": ".",
     "_ros2": {},
     "_template": "https://github.com/cookscodeinc/python3-cookiecutter.git",
     "add_community_health_files": true,

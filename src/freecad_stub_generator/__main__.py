@@ -1,14 +1,10 @@
-"""FreeCAD Stub Generator Package
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Entry point for ``python -m freecad_stub_generator``."""
 
-© All rights reserved. Jared Cook
-
-See the LICENSE.TXT file for more details.
-
-Author: Jared Cook
-Description: Entry point for running FreeCAD stub generation via `python -m freecad_stub_generator`.
-"""
+import sys
 
 from .freecad_stub_generator import main
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

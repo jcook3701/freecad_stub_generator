@@ -1,11 +1,6 @@
-"""FreeCAD Stub Generator Package
-
-© All rights reserved. Jared Cook
-
-See the LICENSE.TXT file for more details.
-
-Author: Jared Cook
-"""
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate Python type stubs for FreeCAD and its Qt binding with mypy.stubgen."""
 
 import argparse
 import importlib
@@ -19,7 +14,7 @@ from . import get_modules
 
 
 class FreecadStubgen:
-    """Generates FreeCAD and PySide2 stubs."""
+    """Generates FreeCAD and Qt for Python (PySide) stubs."""
 
     def __init__(
         self,
@@ -53,19 +48,19 @@ class FreecadStubgen:
             )
             stubgen.generate_stubs(freecad_stub_options)
 
-        # PySide2 modules
-        self._pyside2Modules: list[str] = []
-        self._pyside2Path = self._stubsPath
+        # Qt binding modules (FreeCAD's PySide, PySide6 or PySide2)
+        self._pysideModules: list[str] = []
+        self._pysidePath = self._stubsPath
         if pyside_modules_enable:
-            self._pyside2Modules = get_modules.pyside_module_search()
-            self.generate_stubs_dir(self._pyside2Path)
-            pyside2_stub_options = self.stub_options(
-                output_path=self._pyside2Path,
-                modules_list=self._pyside2Modules,
+            self._pysideModules = get_modules.pyside_module_search()
+            self.generate_stubs_dir(self._pysidePath)
+            pyside_stub_options = self.stub_options(
+                output_path=self._pysidePath,
+                modules_list=self._pysideModules,
                 inspect=False,
                 include_docstrings=True,
             )
-            stubgen.generate_stubs(pyside2_stub_options)
+            stubgen.generate_stubs(pyside_stub_options)
 
     def generate_stubs_dir(self, stubs_path: str) -> None:
         """Create the output folder if it doesn't exist."""
@@ -102,13 +97,15 @@ class FreecadStubgen:
         )
 
 
-def main() -> None:
-    """Entry point for running stub generation."""
-    parser = argparse.ArgumentParser(description="Generate FreeCAD and PySide2 stubs.")
+def main(argv: list[str] | None = None) -> int:
+    """Run stub generation from the command line and return the exit code."""
+    parser = argparse.ArgumentParser(
+        description="Generate FreeCAD and Qt for Python (PySide6/PySide2) stubs."
+    )
     parser.add_argument(
         "--stubs-path",
         default=os.path.expanduser("~/.python3_stubs/"),
-        help="Output directory for generated stubs",
+        help="Output directory for generated stubs (default: ~/.python3_stubs/)",
     )
     parser.add_argument(
         "--freecad",
@@ -118,14 +115,29 @@ def main() -> None:
     parser.add_argument(
         "--pyside",
         action="store_true",
-        help="Generate PySide2 module stubs",
+        help="Generate stubs for FreeCAD's Qt binding (PySide, PySide6 or PySide2)",
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    qt_widgets = importlib.import_module("PySide2.QtWidgets")
-    freecad = importlib.import_module("FreeCAD")
-    app = qt_widgets.QApplication(sys.argv)
+    try:
+        # Import FreeCAD first: it puts its own PySide package on sys.path.
+        freecad = importlib.import_module("FreeCAD")
+        binding = get_modules.qt_binding()
+        qt_widgets = importlib.import_module(f"{binding.__name__}.QtWidgets")
+    except ImportError as error:
+        print(
+            f"freecad_stub_generator: {error}\n"
+            "Run it with a Python that can import FreeCAD and its Qt binding.",
+            file=sys.stderr,
+        )
+        return 1
+
+    # Some FreeCAD modules expect a Qt application object; keep a reference to
+    # it while the stubs are generated. No event loop is started.
+    _qt_app = qt_widgets.QApplication.instance() or qt_widgets.QApplication(
+        sys.argv[:1]
+    )
     freecad.newDocument(name="Python FreeCAD Stubs")
 
     FreecadStubgen(
@@ -133,9 +145,8 @@ def main() -> None:
         freecad_modules_enable=args.freecad,
         pyside_modules_enable=args.pyside,
     )
-
-    sys.exit(app.exec_())
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
