@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 ---
 name: 🐞 Bug Report
-description: File a bug report for this template.
+description: File a bug report for freecad_stub_generator.
 title: "[Bug]: "
 labels: ["bug"]
 assignees:
@@ -26,7 +26,7 @@ body:
     id: os
     attributes:
       label: Operating System
-      description: What OS are you running cookiecutter on?
+      description: What OS are you running freecad_stub_generator on?
       options:
         - Windows
         - macOS
@@ -34,11 +34,19 @@ body:
     validations:
       required: true
   - type: input
-    id: cc-version
+    id: freecad-version
     attributes:
-      label: Cookiecutter Version
-      description: Run 'cookiecutter --version' and paste the output.
-      placeholder: e.g. 2.6.0
+      label: FreeCAD Version
+      description: The FreeCAD version you generated stubs from (Help > About FreeCAD).
+      placeholder: e.g. 1.0.2
+    validations:
+      required: false
+  - type: input
+    id: python-version
+    attributes:
+      label: Python and Qt binding
+      description: Run 'python3 --version' and say which Qt binding you use (PySide6 or PySide2).
+      placeholder: e.g. Python 3.11.9, PySide6
     validations:
       required: false
   - type: textarea
