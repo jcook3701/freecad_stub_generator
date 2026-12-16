@@ -1,10 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
 """FreeCAD Stub Generator Package
-
-© All rights reserved. Jared Cook
-
-See the LICENSE.TXT file for more details.
-
-Author: Jared Cook
 """
 
 import argparse

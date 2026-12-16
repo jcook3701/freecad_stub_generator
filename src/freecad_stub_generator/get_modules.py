@@ -1,8 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Module to discover FreeCAD and PySide2 modules.
-
-© All rights reserved. Jared Cook
-See the LICENSE.TXT file for more details.
-Author: Jared Cook
 """
 
 import importlib

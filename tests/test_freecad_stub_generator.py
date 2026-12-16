@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
 # SPDX-License-Identifier: GPL-3.0-or-later
 import importlib
 import re
