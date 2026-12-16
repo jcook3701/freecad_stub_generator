@@ -1,11 +1,6 @@
-"""FreeCAD Stub Generator Package
-
-© All rights reserved. Jared Cook
-
-See the LICENSE.TXT file for more details.
-
-Author: Jared Cook
-"""
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate Python type stubs for FreeCAD and its Qt binding."""
 
 from .freecad_stub_generator import FreecadStubgen
 from .get_modules import freecad_module_search, pyside_module_search

@@ -1,9 +1,6 @@
-"""Module to discover FreeCAD and PySide2 modules.
-
-© All rights reserved. Jared Cook
-See the LICENSE.TXT file for more details.
-Author: Jared Cook
-"""
+# SPDX-FileCopyrightText: Copyright (c) 2022-2026, Jared Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Discover FreeCAD and Qt for Python (PySide) modules."""
 
 import importlib
 import itertools
@@ -11,7 +8,13 @@ import pkgutil
 import re
 import sys
 from re import Pattern
+from types import ModuleType
 from typing import Any
+
+# Qt for Python bindings, in the order they are tried. FreeCAD ships its own
+# ``PySide`` package that forwards to whichever binding FreeCAD was built with;
+# FreeCAD 1.x and later use PySide6, older releases use PySide2.
+QT_BINDINGS: tuple[str, ...] = ("PySide", "PySide6", "PySide2")
 
 # Regex patterns to match FreeCAD modules and workbenches
 FREECAD_SEARCH_ITEMS: list[Pattern[str]] = [
@@ -35,7 +38,7 @@ FREECAD_SEARCH_ITEMS: list[Pattern[str]] = [
     re.compile(r"Web$", re.IGNORECASE),
 ]
 
-# Regex patterns to match PySide2 modules
+# Regex patterns to match PySide, PySide6 and PySide2 modules
 PYSIDE_SEARCH_ITEMS: list[Pattern[str]] = [re.compile(r"^.*pyside.*$", re.IGNORECASE)]
 
 
@@ -87,9 +90,25 @@ def freecad_module_search() -> list[str]:
     return sorted(set(modules + sub_modules))
 
 
+def qt_binding() -> ModuleType:
+    """Import and return the first available Qt for Python binding.
+
+    Tries the names in ``QT_BINDINGS`` in order. Raises ImportError if none
+    of them can be imported.
+    """
+    for name in QT_BINDINGS:
+        try:
+            return importlib.import_module(name)
+        except ImportError:
+            continue
+    raise ImportError(
+        f"No Qt for Python binding found (tried {', '.join(QT_BINDINGS)})."
+    )
+
+
 def pyside_module_search() -> list[str]:
-    """Return all PySide2 modules and submodules."""
-    package = importlib.import_module("PySide2")
+    """Return all modules and submodules of the Qt binding chosen by qt_binding()."""
+    package = qt_binding()
     modules = search_package_modules(PYSIDE_SEARCH_ITEMS)
     sub_modules = search_package_submodules(package)
     return sorted(set(modules + sub_modules))

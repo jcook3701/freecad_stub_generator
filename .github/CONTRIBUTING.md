@@ -45,7 +45,7 @@ An issue that is about a real bug is closed as soon as the fix is committed.
 ### Reporting Security Issues
 
 If you find a security issue, please act responsibly and report it not in the public issue tracker, but directly to us, so we can fix it before it can be exploited.
-Please send the related information to [jcook3701's email](mailto:jcook3701+freecad_stub_generator@gmail.com?subject=Report:%20Security%20Vulnerability).
+Please follow the [Security Policy](SECURITY.md).
 
 ### Usage of Labels
 
@@ -54,7 +54,6 @@ GitHub offers labels to categorize issues. We defined the following labels so fa
 Labels for issue categories:
 * bug: this issue is a bug in the code
 * feature: this issue is a request for a new functionality or an enhancement request
-* design: this issue relates to the UI or UX design of the tool
 
 Status of open issues:
 * help wanted: the feature request is approved and you are invited to contribute
@@ -75,19 +74,19 @@ Bug report analysis support is very welcome! (e.g. pre-analysis or proposing sol
 You are welcome to contribute code to freecad_stub_generator in order to fix bugs or to implement new features.
 
 There are three important things to know:
-1. You must be aware that you need to submit [CLA](https://jcook3701.github.io/freecad_stub_generator/manual/developer-resources/cla) in order for your contribution to be accepted. This is common practice in all major Open Source projects.
+1. You must be aware that you need to submit [CLA](https://github.com/jcook3701/freecad_stub_generator/blob/main/cla/v3/agreement.md) in order for your contribution to be accepted. This is common practice in all major Open Source projects.
 2. There are **several requirements regarding code style, quality, and product standards** which need to be met (we also have to follow them). The respective section below gives more details on the coding guidelines.
 3. **Not all proposed contributions can be accepted**. Some features may e.g. just fit a third-party add-on better. The code must fit the overall direction of freecad_stub_generator and really improve it. The more effort you invest, the better you should clarify in advance whether the contribution fits: the best way would be to just open an issue to discuss the feature you plan to implement (make it clear you intend to contribute).
 
 ## Contributor License Agreement (CLA)
 
-Contributors must read and accept the [CLA V2.0](https://github.com/jcook3701/freecad_stub_generator/blob/main/cla/v2/agreement.md) before merge. When prompted by CLA Assistant, post this exact comment on the pull request:
+Contributors must read and accept the [CLA v3.0](https://github.com/jcook3701/freecad_stub_generator/blob/main/cla/v3/agreement.md) before merge. When prompted by CLA Assistant, post this exact comment on the pull request:
 
 ```text
-I have read the freecad_stub_generator CLA v2.0 and I hereby sign the CLA
+I have read the freecad_stub_generator CLA v3.0 and I hereby sign the CLA
 ```
 
-The signing comment and signature record are public. Review the [CLA Privacy Policy](https://github.com/jcook3701/freecad_stub_generator/blob/main/cla/v2/privacy.md) before signing. If you need a corporate contributor agreement, contact the maintainers. This agreement is adapted from the [ASF Contributor Agreements](https://www.apache.org/licenses/contributor-agreements.html), not an agreement with the Apache Software Foundation.
+The signing comment and signature record are public. Review the [CLA Privacy Policy](https://github.com/jcook3701/freecad_stub_generator/blob/main/cla/v3/privacy.md) before signing. If you need a corporate contributor agreement, contact the maintainers. This agreement is adapted from the [ASF Contributor Agreements](https://www.apache.org/licenses/contributor-agreements.html), not an agreement with the Apache Software Foundation.
 Project-controlled automation accounts act only on behalf of the Project. Their exemption from automated CLA signing does not exempt third-party contributors or confer independent rights under the CLA.
 
 Maintainers must provision the `cla-signatures` branch before accepting pull requests. Create it from the published default branch, preserving any existing signature files. Protect it against deletion and force-pushes without requiring pull requests or CI, so the CLA workflow can append signatures. Require pull requests, current branches, CI and CLA checks on the default and integration branches. Do not grant a general automation bypass.
@@ -100,7 +99,6 @@ These are some of the rules we try to follow:
 * Apply a clean coding style adapted to the surrounding code, even though we are aware the existing code is not fully clean
 * Use (4)spaces for indentation (except if the modified file consistently uses tabs)
 * Use variable naming conventions like in the other files you are seeing (underscore)
-* No console.log() - use logging service
 * Run all ci/cd code checks and make sure they succeed
 * Comment your code where it gets non-trivial
 * Keep an eye on performance and memory consumption, properly destroy objects when not used anymore
